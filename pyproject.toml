@@ -31,7 +31,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = "./tests"
+pythonpath = "src"
 
 [tool.taskipy.tasks]
 test = "pytest -s -x --cov=comanda_link -vv"
