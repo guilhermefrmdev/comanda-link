@@ -1,4 +1,3 @@
-
 """Repositório responsável pela persistência dos garçons."""
 
 from pathlib import Path
