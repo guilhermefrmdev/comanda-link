@@ -27,3 +27,20 @@ class Comanda:
 
         self.status = novo_status
 
+    def adicionar_observador(self, novo_observador):
+        if not isinstance(novo_observador, observer):
+            raise TypeError("Tipo de observador inválido")
+
+        if novo_observador in self.observadores:
+            raise Exception("Observador já adicionado")
+        
+        self.observadores.append(novo_observador)
+
+    def remover_observador(self, observador):
+        if not isinstance(observador, observer):
+            raise TypeError("Tipo de observador inválido")
+
+        if not observador in self.observadores:
+            raise Exception("Observador não encontrado")
+
+        self.observadores.remove(observador)
