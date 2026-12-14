@@ -7,4 +7,5 @@ class PagamentoEspecie(Pagamento):
         self.troco = troco
 
     def executar(self, total):
-        return super().executar(total)
+        # retorna o valor total pago 
+        return total * (1 + self.taxa_garcom/100)
