@@ -224,3 +224,6 @@ __marimo__/
 
 # Database
 src/comanda_link/database/database.db
+
+# Cardapio Json
+src/comanda_link/database/cardapio.json
