@@ -95,14 +95,19 @@ class ContaFidelidade:
         Args:
             agora: Instante da consulta, com padrão de fuso compatível com a conta.
 
-        Returns:
-            Tupla de registros imutáveis em ordem de registro.
-
-        Raises:
-            ValueError: Se o instante for inválido ou anterior ao histórico.
         """
         self._processar_expiracoes(agora)
         return tuple(self._movimentacoes)
+
+    def consultar_lotes(self, agora: datetime) -> tuple[LotePontos, ...]:
+        """Consulta os lotes registrados após processar expirações pendentes.
+
+        Args:
+            agora: Instante da consulta, com padrão de fuso compatível com a conta.
+
+        """
+        self._processar_expiracoes(agora)
+        return tuple(self._lotes)
 
     def creditar(self, pontos: int, pagamento_id: int, agora: datetime) -> LotePontos:
         """Cria um lote e registra o crédito de um pagamento confirmado.
@@ -214,9 +219,6 @@ class ContaFidelidade:
 
         Args:
             agora: Instante de referência.
-
-        Raises:
-            ValueError: Se o instante for inválido ou anterior ao histórico.
         """
         self._validar_instante(agora)
         for lote in self._lotes:

@@ -94,3 +94,23 @@ def test_movimentacao_imutavel() -> None:
 
     assert movimento.quantidade_pontos == 200
     assert movimento.alocacoes == ((1, 200),)
+
+
+def test_rejeitar_movimentacao_invalida() -> None:
+    """Rejeita inconsistências de identificador, alocações, pagamento ou cashback."""
+    data = datetime(2026, 12, 14, tzinfo=timezone.utc)
+
+    with pytest.raises(ValueError):
+        MovimentacaoFidelidade(0, TipoMovFidelidade.CREDITO, 100, data, 1, None, ((1, 100),))
+    with pytest.raises(ValueError):
+        MovimentacaoFidelidade(1, TipoMovFidelidade.CREDITO, 100, data, 1, None, ((1, 50),))
+    with pytest.raises(ValueError):
+        MovimentacaoFidelidade(1, TipoMovFidelidade.CREDITO, 100, data, None, None, ((1, 100),))
+    with pytest.raises(ValueError):
+        MovimentacaoFidelidade(
+            1, TipoMovFidelidade.CREDITO, 100, data, 1, Decimal("5.00"), ((1, 100),)
+        )
+    with pytest.raises(ValueError):
+        MovimentacaoFidelidade(1, TipoMovFidelidade.RESGATE, 100, data, 1, Decimal("0"), ((1, 100),))
+    with pytest.raises(ValueError):
+        MovimentacaoFidelidade(1, TipoMovFidelidade.EXPIRACAO, 100, data, 1, None, ((1, 100),))

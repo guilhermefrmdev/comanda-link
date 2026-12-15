@@ -56,6 +56,7 @@ def test_creditar_e_registrar_historico_sem_duplicidade(conta: ContaFidelidade) 
     conta.creditar(pontos, 2, agora)
     assert conta.consultar_saldo(agora) == 162
     assert len(conta.consultar_historico(agora)) == 3
+    assert len(conta.consultar_lotes(agora)) == 2
     assert len(historico) == 1
 
 
