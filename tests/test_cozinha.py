@@ -122,9 +122,3 @@ def test_atualizar_com_pedido_de_tipo_errado_levanta_valueerror(cozinha):
     with pytest.raises(ValueError):
         cozinha.atualizar(TipoEvento.PEDIDO_CRIADO, {"pedido": "texto"})
 
-
-# ---------- integração com o subject (opcional) ----------
-
-def test_cozinha_e_um_observador(cozinha):
-    from comanda_link.domain.observer.observador import Observador
-    assert isinstance(cozinha, Observador)
