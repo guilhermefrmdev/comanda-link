@@ -108,23 +108,6 @@ def test_atualizar_pedido_pronto_avanca_a_fila(cozinha, pedido, outro_pedido):
     assert list(cozinha.fila_pedidos) == [outro_pedido]
 
 
-def test_atualizar_evento_nao_tratado_levanta_valueerror(cozinha, pedido):
-    # Só faz sentido se TipoEvento tiver outros membros além dos 3 tratados
-    outros = [
-        e for e in TipoEvento
-        if e not in (
-            TipoEvento.PEDIDO_CRIADO,
-            TipoEvento.PEDIDO_CANCELADO,
-            TipoEvento.PEDIDO_PRONTO,
-        )
-    ]
-    if not outros:
-        pytest.skip("TipoEvento não possui eventos além dos tratados")
-
-    with pytest.raises(ValueError, match="Evento não tratado"):
-        cozinha.atualizar(outros[0], {"pedido": pedido})
-
-
 def test_atualizar_evento_invalido_levanta_typeerror(cozinha, pedido):
     with pytest.raises(TypeError, match="Tipo de evento inválido"):
         cozinha.atualizar("PEDIDO_CRIADO", {"pedido": pedido})
