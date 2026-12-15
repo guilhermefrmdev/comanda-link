@@ -22,8 +22,10 @@ class Cozinha(Observador):
             self.novo_pedido(pedido)
         elif evento == TipoEvento.PEDIDO_CANCELADO:                                     
             self.remove_pedido(pedido)
-        else:                             #caso o primeiro pedido da fila foi feito                                                           
+        elif evento == TipoEvento.PEDIDO_PRONTO:
             self.proximo_pedido()
+        else:
+            raise ValueError(f"Evento não tratado pela cozinha: {evento}")
 
     def proximo_pedido(self):             # remove o primeiro pedido da fila
         if not self.fila_pedidos:
@@ -33,10 +35,7 @@ class Cozinha(Observador):
     def novo_pedido(self, pedido: Pedido):       # insere o pedido no final da fila
         if not isinstance(pedido, Pedido):
             raise TypeError("Tipo de pedido inválido")
-        
-        if not self.fila_pedidos:
-            return None
-        
+            
         self.fila_pedidos.append(pedido)
         return True
 
