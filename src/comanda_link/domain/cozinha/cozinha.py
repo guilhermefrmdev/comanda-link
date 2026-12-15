@@ -1,6 +1,6 @@
 from comanda_link.domain.pedido.pedido import Pedido
 from comanda_link.domain.observer.observador import Observador
-from comanda_link.domain.cozinha.TipoEventoEnum import TipoEvento
+from comanda_link.enums.TipoEventoEnum import TipoEvento
 
 # biblioteca para usar no lugar das listas
 from collections import deque

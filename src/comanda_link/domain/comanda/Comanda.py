@@ -2,7 +2,8 @@ from comanda_link.domain.comanda.StatusComandaEnum import StatusComanda
 from comanda_link.domain.mesa.mesa import Mesa
 from comanda_link.domain.funcionario.garcom import Garcom
 from comanda_link.domain.pedido.pedido import Pedido
-from comanda_link.domain.observer.observador import Observador              # importar classe após implementação
+from comanda_link.domain.observer.observador import Observador           
+from comanda_link.enums.TipoEventoEnum import TipoEvento
 
 class Comanda:
     """
@@ -23,7 +24,7 @@ class Comanda:
                 garcom: Garcom, 
                 status: StatusComanda, 
                 lista_de_pedidos: list[Pedido], 
-                observadores = []
+                observadores: list[Observador]
             ):
         self.mesa = mesa
         self.garcom = garcom
@@ -53,4 +54,15 @@ class Comanda:
         self.observadores.remove(observador)
 
     def notificar(self, evento: TipoEvento, dados: dict):
+        if not isinstance(evento, TipoEvento):
+            raise TypeError("Tipo de evento inválido")
+
+        pedido = dados.get("pedido")
+        if not isinstance(pedido,Pedido):
+            raise TypeError("Tipo de pedido inválido")
+
+        if not self.observadores:
+            raise Exception("Nenhum observador registrado")
         
+        for observador in self.observadores:
+            observador.atualizar(evento, dados)
