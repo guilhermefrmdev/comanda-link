@@ -25,12 +25,12 @@ class Cozinha(Observador):
         else:                             #caso o primeiro pedido da fila foi feito                                                           
             self.proximo_pedido()
 
-    def proximo_pedido(self):
+    def proximo_pedido(self):             # remove o primeiro pedido da fila
         if not self.fila_pedidos:
             return None
         return self.fila_pedidos.popleft()
 
-    def novo_pedido(self, pedido: Pedido):
+    def novo_pedido(self, pedido: Pedido):       # insere o pedido no final da fila
         if not isinstance(pedido, Pedido):
             raise TypeError("Tipo de pedido inválido")
         
@@ -38,6 +38,7 @@ class Cozinha(Observador):
             return None
         
         self.fila_pedidos.append(pedido)
+        return True
 
     def remove_pedido(self, pedido: Pedido):
         if not isinstance(pedido, Pedido):
@@ -46,6 +47,8 @@ class Cozinha(Observador):
         if not self.fila_pedidos:
             return None
 
-        for aux in self.fila_pedidos:
-            if aux == pedido:
-                self.fila_pedidos.remove(pedido)
+        if pedido in self.fila_pedidos:
+            self.fila_pedidos.remove(pedido)
+            return True
+        else:
+            raise Exception("Pedido não encontrado")
