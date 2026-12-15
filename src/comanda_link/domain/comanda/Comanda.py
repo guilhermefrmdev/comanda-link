@@ -2,7 +2,7 @@ from comanda_link.domain.comanda.StatusComandaEnum import StatusComanda
 from comanda_link.domain.mesa.mesa import Mesa
 from comanda_link.domain.funcionario.garcom import Garcom
 from comanda_link.domain.pedido.pedido import Pedido
-# from comanda_link.domain.observer                     # importar classe após implementação
+from comanda_link.domain.observer.observador import Observador              # importar classe após implementação
 
 class Comanda:
     """
@@ -38,21 +38,19 @@ class Comanda:
         self.status = novo_status
 
     def adicionar_observador(self, novo_observador):
-        #if not isinstance(novo_observador, observer):
-        #    raise TypeError("Tipo de observador inválido")
-        # adicionar após a implementação dos observadores
-
-        if novo_observador in self.observadores:
-            raise Exception("Observador já adicionado")
-        
+        if not isinstance(novo_observador, Observador):
+            raise TypeError("Tipo de observador inválido")
+    
         self.observadores.append(novo_observador)
 
     def remover_observador(self, observador):
-        #if not isinstance(observador, observer):
-        #    raise TypeError("Tipo de observador inválido")
-        # adicionar após a implementação dos observadores
+        if not isinstance(observador, Observador):
+           raise TypeError("Tipo de observador inválido")
 
         if not observador in self.observadores:
             raise Exception("Observador não encontrado")
 
         self.observadores.remove(observador)
+
+    def notificar(self, evento: TipoEvento, dados: dict):
+        
