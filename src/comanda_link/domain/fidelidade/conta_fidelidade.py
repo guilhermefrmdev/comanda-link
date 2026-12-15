@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from .lote_pontos import LotePontos
 from .mov_fidelidade import MovimentacaoFidelidade
-from .mov_fidelidade_enum import TipoMovFidelidade
+from ..enums.mov_fidelidade_enum import TipoMovFidelidade
 from .programa_fidelidade import ProgramaFidelidade
 
 
