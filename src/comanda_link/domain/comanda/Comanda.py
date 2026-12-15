@@ -23,9 +23,19 @@ class Comanda:
                 mesa: Mesa, 
                 garcom: Garcom, 
                 status: StatusComanda, 
-                lista_de_pedidos: list[Pedido], 
-                observadores: list[Observador]
+                lista_de_pedidos: list[Pedido] = [], 
+                observadores: list[Observador] = []
             ):
+
+        """Args:
+                mesa: Objeto da classe Mesa que contém a comanda.
+                garcom: Objeto Garcom responsavel por registrar pedidos e alterar status da comanda.
+                status: Estado atual da comanda.
+                lista_de_pedidos: Lista com os pedidos da comanda, começa vazia
+                observadores: Classes que observam os eventos que ocorrem com uma comanda(ex.: comanda paga) e notifica a classe que observa.
+
+        """
+        
         self.mesa = mesa
         self.garcom = garcom
         self.status = status
