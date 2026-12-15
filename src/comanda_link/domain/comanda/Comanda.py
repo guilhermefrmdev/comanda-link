@@ -1,4 +1,8 @@
-from .StatusComandaEnum import StatusComanda
+from comanda_link.domain.comanda.StatusComandaEnum import StatusComanda
+from comanda_link.domain.mesa.mesa import Mesa
+from comanda_link.domain.funcionario.garcom import Garcom
+from comanda_link.domain.pedido.pedido import Pedido
+# from comanda_link.domain.observer                     # importar classe após implementação
 
 class Comanda:
     """
@@ -6,15 +10,21 @@ class Comanda:
     
     Cada comanda deve ser gerada por um garçom e conter observadores.
 
-    atributos:
+    Attributes:
 
-    mesa: Mesa
-    garcom: Garcom
-    status: StatusComanda
-    lista_de_pedidos: list[Pedido]
-    observadores: observer
+        mesa: Mesa
+        garcom: Garcom
+        status: StatusComanda
+        lista_de_pedidos: list[Pedido]
+        observadores: observer
     """
-    def __init__(self, mesa, garcom, status: StatusComanda, lista_de_pedidos = [], observadores = []):
+    def __init__(self, 
+                mesa: Mesa, 
+                garcom: Garcom, 
+                status: StatusComanda, 
+                lista_de_pedidos: list[Pedido], 
+                observadores = []
+            ):
         self.mesa = mesa
         self.garcom = garcom
         self.status = status
