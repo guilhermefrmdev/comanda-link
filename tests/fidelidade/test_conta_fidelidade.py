@@ -127,7 +127,7 @@ def test_operacoes_invalidas_preservam_saldo_e_historico(conta: ContaFidelidade)
     historico = conta.consultar_historico(agora)
     for pontos in (0, -1, True, 1.5):
         with pytest.raises(ValueError):
-            conta.creditar(pontos, 2, agora)
+            conta.creditar(pontos, 2, agora) # type: ignore
     for pagamento_id in (0, -1, True):
         with pytest.raises(ValueError):
             conta.creditar(100, pagamento_id, agora)
@@ -143,7 +143,7 @@ def test_operacoes_invalidas_preservam_saldo_e_historico(conta: ContaFidelidade)
         (True, Decimal("0.05")),
     ):
         with pytest.raises(ValueError):
-            conta.resgatar(pontos, cashback, 2, agora)
+            conta.resgatar(pontos, cashback, 2, agora) # type: ignore
 
     with pytest.raises(ValueError):
         conta.resgatar(100, Decimal("5"), 1, agora)

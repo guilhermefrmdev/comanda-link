@@ -85,13 +85,12 @@ def test_movimentacao_imutavel() -> None:
     )
 
     with pytest.raises(FrozenInstanceError):
-        movimento.quantidade_pontos = 999
+        movimento.quantidade_pontos = 999 # type: ignore
 
     with pytest.raises(FrozenInstanceError):
-        movimento.alocacoes = ((1, 999),)
-
+        movimento.alocacoes = ((1, 999),) # type: ignore
     with pytest.raises(TypeError):
-        movimento.alocacoes[0][1] = 999
+        movimento.alocacoes[0][1] = 999 # type: ignore
 
     assert movimento.quantidade_pontos == 200
     assert movimento.alocacoes == ((1, 200),)

@@ -21,7 +21,7 @@ def test_criar_lote_com_pontos_e_validade_validos() -> None:
 
     for pontos_invalidos in (0, -1, 1.5, True):
         with pytest.raises(ValueError):
-            LotePontos(1, pontos_invalidos, aquisicao, expiracao)
+            LotePontos(1, pontos_invalidos, aquisicao, expiracao) # type: ignore
 
     for expiracao_invalida in (aquisicao, aquisicao - timedelta(days=1)):
         with pytest.raises(ValueError):
@@ -52,7 +52,7 @@ def test_consumo_invalido_preserva_saldo() -> None:
 
     for quantidade_invalida in (0, -1, 201, 1.5, True):
         with pytest.raises(ValueError):
-            lote.consumir(quantidade_invalida, aquisicao)
+            lote.consumir(quantidade_invalida, aquisicao) # type: ignore
         assert lote.restante == 200
 
     for instante_invalido in (
