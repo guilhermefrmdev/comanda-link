@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 
 from comanda_link.domain.fidelidade.conta_fidelidade import ContaFidelidade
-from comanda_link.domain.enums.mov_fidelidade_enum import TipoMovFidelidade
+from comanda_link.enums.mov_fidelidade_enum import TipoMovFidelidade
 from comanda_link.domain.fidelidade.programa_fidelidade import ProgramaFidelidade
 
 

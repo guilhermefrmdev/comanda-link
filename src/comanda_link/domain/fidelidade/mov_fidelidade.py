@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
 
-from ..enums.mov_fidelidade_enum import TipoMovFidelidade
+from ...enums.mov_fidelidade_enum import TipoMovFidelidade
 
 
 @dataclass(frozen=True)

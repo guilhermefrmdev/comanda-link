@@ -7,7 +7,7 @@ from decimal import Decimal
 import pytest
 
 from comanda_link.domain.fidelidade.mov_fidelidade import MovimentacaoFidelidade
-from comanda_link.domain.enums.mov_fidelidade_enum import TipoMovFidelidade
+from comanda_link.enums.mov_fidelidade_enum import TipoMovFidelidade
 
 
 def test_registrar_credito() -> None:
