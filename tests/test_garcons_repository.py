@@ -1,6 +1,8 @@
+
 """Testes unitários do GarconsRepository."""
 
-import json
+import sqlite3
+
 import pytest
 
 from comanda_link.domain.funcionario.garcom import Garcom
@@ -9,9 +11,13 @@ from comanda_link.repositories.garcons_repository import GarconsRepository
 
 @pytest.fixture
 def repository(tmp_path):
-    """Cria um repositório com arquivo temporário."""
+    """Cria um repositório com banco de dados temporário."""
     repo = GarconsRepository()
-    repo.caminho_garcons_json = tmp_path / "garcons.json"
+    repo.caminho_banco_dados = tmp_path / "garcons.db"
+
+    # Cria o banco e a tabela no caminho temporário.
+    repo.__init__()
+
     return repo
 
 
@@ -25,21 +31,17 @@ def garcons():
 
 
 def test_salvar_garcons(repository, garcons):
-    """Verifica se os garçons são salvos no arquivo JSON."""
+    """Verifica se os garçons são salvos no banco de dados."""
     repository.salvarGarcons(garcons)
 
-    assert repository.caminho_garcons_json.exists()
-
-    with open(
-        repository.caminho_garcons_json,
-        "r",
-        encoding="utf-8"
-    ) as arquivo:
-        dados = json.load(arquivo)
+    with sqlite3.connect(repository.caminho_banco_dados) as conexao:
+        dados = conexao.execute(
+            "SELECT id, nome FROM garcons ORDER BY id"
+        ).fetchall()
 
     assert len(dados) == 2
-    assert dados[0]["nome"] == "Carlos"
-    assert dados[1]["nome"] == "João"
+    assert dados[0] == (1, "Carlos")
+    assert dados[1] == (2, "João")
 
 
 def test_carregar_garcons(repository, garcons):
@@ -62,29 +64,33 @@ def test_salvar_e_carregar_garcons(repository, garcons):
 
     resultado = repository.carregarGarcons()
 
-    assert resultado == garcons or (
-        len(resultado) == len(garcons)
-        and all(
-            (a.id, a.nome) == (b.id, b.nome)
-            for a, b in zip(resultado, garcons)
-        )
+    assert len(resultado) == len(garcons)
+    assert all(
+        (a.id, a.nome) == (b.id, b.nome)
+        for a, b in zip(resultado, garcons)
     )
 
 
-def test_carregar_garcons_arquivo_inexistente(repository):
-    """Verifica se retorna lista vazia quando o arquivo não existe."""
+def test_carregar_garcons_banco_vazio(repository):
+    """Verifica se retorna lista vazia quando não existem garçons."""
     resultado = repository.carregarGarcons()
 
     assert resultado == []
 
 
-def test_carregar_garcons_json_invalido(repository):
-    """Verifica se retorna lista vazia quando o JSON é inválido."""
-    repository.caminho_garcons_json.write_text(
-        "{json inválido",
-        encoding="utf-8"
-    )
+def test_salvar_garcons_substitui_registros(repository):
+    """Verifica se salvar uma nova lista substitui os registros anteriores."""
+    repository.salvarGarcons([
+        Garcom(1, "Carlos"),
+        Garcom(2, "João")
+    ])
+
+    repository.salvarGarcons([
+        Garcom(3, "Maria")
+    ])
 
     resultado = repository.carregarGarcons()
 
-    assert resultado == []
+    assert len(resultado) == 1
+    assert resultado[0].id == 3
+    assert resultado[0].nome == "Maria"
