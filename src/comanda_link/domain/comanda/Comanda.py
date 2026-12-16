@@ -1,4 +1,4 @@
-from comanda_link.domain.comanda.StatusComandaEnum import StatusComanda
+from comanda_link.domain.comanda.status_comanda_enum import StatusComanda
 from comanda_link.domain.mesa.mesa import Mesa
 from comanda_link.domain.funcionario.garcom import Garcom
 from comanda_link.domain.pedido.pedido import Pedido
