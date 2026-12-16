@@ -111,7 +111,11 @@ class Comanda:
             observador.atualizar(evento, dados)
 
     def adicionar_pedido(self, pedido: Pedido):
-        """"""
+        """Adiciona um pedido a lista da comanda e notifica os observadores.
+        
+        Args:
+            pedido: Pedido a ser adicionado
+        """
         if not isinstance(pedido, Pedido):
             raise TypeError("Tipo do objeto pedido inválido")
 
@@ -119,6 +123,11 @@ class Comanda:
         self.notificar(TipoEvento.PEDIDO_CRIADO, {"pedido": pedido})
 
     def cancelar_pedido(self, pedido: Pedido):
+        """Cancela um pedido da comanda e remove dos pedidos registrados.
+
+        Args:
+            pedido: Pedido a ser retirado
+        """
         if not isinstance(pedido, Pedido):
             raise TypeError("Tipo do objeto pedido inválido")
 
@@ -132,6 +141,11 @@ class Comanda:
             raise Exception("Erro ao remover pedido")
 
     def concluir_pedido(self, pedido: Pedido):
+        """Marca um pedido como 'PRONTO' na comanda e nos observadores.
+        
+        Args:
+            pedido: Pedido a ser concluído.
+        """
         if not isinstance(pedido, Pedido):
             raise TypeError("Tipo do objeto pedido inválido")
         
