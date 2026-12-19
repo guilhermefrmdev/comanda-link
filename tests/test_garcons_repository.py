@@ -10,15 +10,14 @@ from comanda_link.repositories.garcons_repository import GarconsRepository
 
 
 @pytest.fixture
-def repository(tmp_path):
+def repository(tmp_path, monkeypatch):
     """Cria um repositório com banco de dados temporário."""
-    repo = GarconsRepository()
-    repo.caminho_banco_dados = tmp_path / "garcons.db"
-
-    # Cria o banco e a tabela no caminho temporário.
-    repo.__init__()
-
-    return repo
+    monkeypatch.setattr(
+        GarconsRepository,
+        "caminho_banco_dados",
+        tmp_path / "garcons.db",
+    )
+    return GarconsRepository()
 
 
 @pytest.fixture
