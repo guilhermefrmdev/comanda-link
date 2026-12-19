@@ -1,6 +1,6 @@
 import pytest
 from comanda_link.domain.mesa.mesa import Mesa
-from comanda_link.domain.mesa.statusMesaEnum import StatusMesa
+from comanda_link.enums.statusMesaEnum import StatusMesa
 
 #CRIA UMA MESA FICTÍCIA COM O NÚMERO 15 E COM O STATUS "DISPONÍVEL".
 @pytest.fixture

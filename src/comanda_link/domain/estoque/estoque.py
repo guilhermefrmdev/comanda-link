@@ -20,6 +20,10 @@ class Estoque:
 
     #ADICIONA UM INGREDIENTE NO ESTOQUE, MAS ANTE DISSO VALIDA SE A QUANTIDADE É MAIOR QUE 0 OU SE A QUANTIDADE IRÁ EXCEDER O LIMITE DA CAPACIDADE DO ESTOQUE.
     def adicionar_ingrediente(self, ingrediente: Ingrediente):
+        if not ingrediente.nome or not ingrediente.nome.strip():
+            raise ValueError("O nome do ingrediente não pode ser vazio!")
+        if ingrediente.valor_unit < 0:
+            raise ValueError("O valor unitário não pode ser negativo!")
         if ingrediente.quantidade <= 0:
             raise ValueError("A quantidade deve ser maior que zero!")
         if self.quantidade_total + ingrediente.quantidade > self.capacidade:
@@ -30,7 +34,10 @@ class Estoque:
             self._ingredientes[chave].quantidade += ingrediente.quantidade
         else:
             self._ingredientes[chave] = Ingrediente(
-                ingrediente.nome, ingrediente.quantidade
+                ingrediente.id,
+                ingrediente.nome.strip(),
+                ingrediente.valor_unit,
+                ingrediente.quantidade,
             )
 
     #REMOVE UM INGREDIENTE DO ESTOQUE, MAS ANTES DISSO VALIDA DE A QUANTIDADE É MAIOR QUE 0, NÃO DEIXA REMOVER UM INGREDIENTE QUE NÃO ESTÁ NO ESTOQUE E NÃO DEIXA REMOVER MAIS DO QUE A QUANTIDADE QUE TEM NO ESTOQUE.
@@ -56,7 +63,10 @@ class Estoque:
 
     #LISTA TODOS OS INGREDIENTES DO ESTOQUE.
     def listar_ingredientes(self) -> list[Ingrediente]:
-        return [Ingrediente(i.nome, i.quantidade) for i in self._ingredientes.values()]
+        return [
+            Ingrediente(i.id, i.nome, i.valor_unit, i.quantidade)
+            for i in self._ingredientes.values()
+        ]
 
     @staticmethod
     def _chave(nome: str) -> str:

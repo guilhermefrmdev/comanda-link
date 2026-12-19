@@ -1,4 +1,4 @@
-from .statusMesaEnum import StatusMesa
+from ...enums.statusMesaEnum import StatusMesa
 
 class Mesa:
     """Responsável por cadastrar uma mesa com seu respectivo número e status."""

@@ -1,6 +1,6 @@
 from comanda_link.domain.mesa.mesa import Mesa
-from comanda_link.domain.mesa.statusMesaEnum import StatusMesa
-from .statusReservaEnum import StatusReserva
+from comanda_link.enums.statusMesaEnum import StatusMesa
+from ...enums.statusReservaEnum import StatusReserva
 from comanda_link.domain.cliente.cliente import Cliente
 
 from datetime import datetime, time

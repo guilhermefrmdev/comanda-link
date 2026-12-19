@@ -1,5 +1,5 @@
 from .pedido import Pedido
-from .statusPedidoEnum import StatusPedido
+from ...enums.statusPedidoEnum import StatusPedido
 
 class PedidoDelivery(Pedido):
     def __init__(self, id_pedido, endereco: str, taxa_entrega: float,

@@ -4,9 +4,9 @@ from unittest.mock import Mock
 import pytest
 
 from comanda_link.domain.mesa.mesa import Mesa
-from comanda_link.domain.mesa.statusMesaEnum import StatusMesa
+from comanda_link.enums.statusMesaEnum import StatusMesa
 from comanda_link.domain.reserva.reserva import Reserva, ReservaInvalidaError
-from comanda_link.domain.reserva.statusReservaEnum import StatusReserva
+from comanda_link.enums.statusReservaEnum import StatusReserva
 
 #É CRIADA UMA MESA PARA CADA TESTE.
 @pytest.fixture
