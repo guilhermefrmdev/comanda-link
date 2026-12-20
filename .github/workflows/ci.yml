@@ -1,6 +1,14 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   geral:
@@ -15,8 +23,11 @@ jobs:
         with:
           enable-cache: true
 
+      - name: Instalar Python do .python-version
+        run: uv python install
+
       - name: Instalar dependências
-        run: uv sync
+        run: uv sync --locked
 
       - name: Executar todos os testes
         run: uv run pytest tests --cov=comanda_link -vv
