@@ -9,12 +9,12 @@ from comanda_link.domain.comanda.comanda import Comanda
 from comanda_link.domain.comanda.status_comanda_enum import StatusComanda
 from comanda_link.domain.funcionario.garcom import Garcom
 from comanda_link.domain.mesa.mesa import Mesa
-from comanda_link.domain.mesa.statusMesaEnum import StatusMesa
+from comanda_link.enums.statusMesaEnum import StatusMesa
 from comanda_link.domain.observer.observador import Observador
 from comanda_link.domain.pedido.itemPedido import ItemPedido
 from comanda_link.domain.pedido.pedido import Pedido
 from comanda_link.domain.pedido.pedidoDelivery import PedidoDelivery
-from comanda_link.domain.pedido.statusPedidoEnum import StatusPedido
+from comanda_link.enums.statusPedidoEnum import StatusPedido
 from comanda_link.repositories.comanda_repository import ComandaRepository
 
 
