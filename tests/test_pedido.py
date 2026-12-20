@@ -2,7 +2,7 @@ import pytest
 from comanda_link.domain.pedido.pedido import Pedido
 from comanda_link.domain.pedido.pedidoDelivery import PedidoDelivery
 from comanda_link.domain.pedido.itemPedido import ItemPedido
-from comanda_link.domain.pedido.statusPedidoEnum import StatusPedido
+from comanda_link.enums.statusPedidoEnum import StatusPedido
 
 #CRIA UM PEDIDO FICTÍCIO COM DOIS ITENS.
 @pytest.fixture

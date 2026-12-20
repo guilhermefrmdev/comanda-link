@@ -2,7 +2,7 @@ import pytest
 from unittest.mock import MagicMock
 
 from comanda_link.domain.cozinha.cozinha import Cozinha
-from comanda_link.domain.cozinha.TipoEventoEnum import TipoEvento
+from comanda_link.enums.TipoEventoEnum import TipoEvento
 from comanda_link.domain.pedido.pedido import Pedido
 
 
