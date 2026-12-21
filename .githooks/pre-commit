@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+echo "Executando testes antes do commit..."
+
+if command -v uv >/dev/null 2>&1; then
+    exec uv run pytest -q
+fi
+
+for candidato in .venv/Scripts/python.exe .venv/bin/python python py python3; do
+    if "$candidato" --version >/dev/null 2>&1; then
+        exec "$candidato" -m pytest -q
+    fi
+done
+
+echo "Erro: nenhum interpretador Python válido foi encontrado para rodar o pytest." >&2
+exit 1
