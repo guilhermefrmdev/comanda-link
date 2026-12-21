@@ -24,7 +24,8 @@
 
 ## 2. Desenvolvendo
 1. Desenvolva a sua tarefa.
-2. Utilize o padrão de commit do [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/)
+2. Ative e utilize o hook de `pre-commit` para rodar os testes antes de commitar (veja o passo a passo em [Git Hooks](./git_hooks.md)).
+3. Utilize o padrão de commit do [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/)
 
 ## 3. Entregando
 1. Após de desenvolver sua tarefa, faça o `git push` da sua branch.
