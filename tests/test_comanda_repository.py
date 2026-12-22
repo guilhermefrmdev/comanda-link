@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 import pytest
 
 from comanda_link.domain.comanda.comanda import Comanda
-from comanda_link.domain.comanda.status_comanda_enum import StatusComanda
+from comanda_link.enums.status_comanda_enum import StatusComanda
 from comanda_link.domain.funcionario.garcom import Garcom
 from comanda_link.domain.mesa.mesa import Mesa
 from comanda_link.enums.statusMesaEnum import StatusMesa
