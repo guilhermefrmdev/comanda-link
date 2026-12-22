@@ -83,5 +83,6 @@ class Cardapio(CardapioRepository):
         item_atual.preco = novo_item.preco
         item_atual.descricao = novo_item.descricao
         item_atual.tipo = novo_item.tipo
+        item_atual.ingredientes = novo_item.ingredientes
 
         self.salvarCardapio(self.__lista_de_itens)

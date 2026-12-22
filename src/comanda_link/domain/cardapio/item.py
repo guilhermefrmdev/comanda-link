@@ -1,4 +1,5 @@
 from ...enums.tipos_item import TiposItem
+from ..estoque.ingrediente import Ingrediente
 
 class Item:
     """Classe correspondente a um Item do cardápio.
@@ -12,19 +13,16 @@ class Item:
         ingredientes (list of Ingrediente): Lista dos ingredientes necessários para o item.
 
     Todo:
-        * Necessário adicionar ingredientes: [Ingrediente] ao construtor da classe após implementação da classe Ingrediente.
-        * Necessário descomentar os códigos relacionados aos ingredientes após a implementação da classe Ingrediente.
-        * Adicionar no str
         * Adicionar na persistência
     """
 
-    def __init__(self, nome: str, preco: float, descricao: str, tipo: TiposItem, id: int = None):
+    def __init__(self, nome: str, preco: float, descricao: str, tipo: TiposItem, ingredientes: list[Ingrediente], id: int = None):
         self._id = id
         self.nome = nome
         self.preco = preco
         self.descricao = descricao
         self.tipo = tipo
-        # self.ingredientes = ingredientes
+        self.ingredientes = ingredientes
 
     @property
     def nome(self):
@@ -92,27 +90,31 @@ class Item:
         else:
             self._tipo = novo_tipo
 
-    # @property
-    # def ingredientes(self):
-    #     """list of Ingrediente: Os ingredientes do Item.
+    @property
+    def ingredientes(self):
+        """list of Ingrediente: Os ingredientes do Item.
 
-    #     Os ingredientes do Item deve ser uma lista de instâncias de Ingrediente.
-    #     """
-    #     return self._ingredientes
+        Os ingredientes do Item deve ser uma lista de instâncias de Ingrediente.
+        """
+        return self._ingredientes
 
-    # @ingredientes.setter
-    # def tipo(self, novos_ingredientes: Ingrediente):
-    #     if isinstance(novos_ingredientes, list):
-    #         # Verificação se cada item da lista é uma instância de Ingrediente.
-    #         for ingrediente in novos_ingredientes:
-    #             if not isinstance(ingrediente, Ingrediente):
-    #                 raise ValueError("A lista deve conter instâncias de Ingrediente.")
+    @ingredientes.setter
+    def ingredientes(self, novos_ingredientes: Ingrediente):
+        if isinstance(novos_ingredientes, list):
+            # Verificação se alista de ingredientes não é vazia
+            if not novos_ingredientes:
+                raise ValueError("O item deve possuir pelo menos um ingrediente.")
+        
+            # Verificação se cada item da lista é uma instância de Ingrediente.
+            for ingrediente in novos_ingredientes:
+                if not isinstance(ingrediente, Ingrediente):
+                    raise ValueError("A lista deve conter instâncias de Ingrediente.")
 
-    #         # Se todos forem, salva a lista de ingredientes.
-    #         self._ingredientes = novos_ingredientes
-    #     else:
-    #         # Se não for uma lista, lança uma excessão.
-    #         raise ValueError("Deve ser uma instância de lista.")
+            # Se todos forem, salva a lista de ingredientes.
+            self._ingredientes = novos_ingredientes
+        else:
+            # Se não for uma lista, lança uma excessão.
+            raise ValueError("Deve ser uma instância de lista.")
 
     @property
     def id(self):
@@ -123,4 +125,4 @@ class Item:
         return self._id
 
     def __str__(self):
-        return f"{self.id=} | {self.nome=} | {self.descricao=} | {self.preco=} | {self.tipo}"
+        return f"{self.id=} | {self.nome=} | {self.descricao=} | {self.preco=} | {self.tipo} | {[f"{ingrediente.nome}" for ingrediente in self.ingredientes]}"
