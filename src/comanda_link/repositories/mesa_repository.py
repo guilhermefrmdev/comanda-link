@@ -4,7 +4,7 @@ from pathlib import Path
 import sqlite3
 
 from comanda_link.domain.mesa.mesa import Mesa
-from comanda_link.domain.mesa.statusMesaEnum import StatusMesa
+from comanda_link.enums.statusMesaEnum import StatusMesa
 
 CAMINHO_PADRAO = Path(__file__).resolve().parent.parent / "database" / "database.db"
 

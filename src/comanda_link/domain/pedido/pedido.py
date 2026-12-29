@@ -1,4 +1,4 @@
-from .statusPedidoEnum import StatusPedido
+from ...enums.statusPedidoEnum import StatusPedido
 from .itemPedido import ItemPedido
 
 #REPRESENTA UM PEDIDO COM SEUS ITENS E SEU STATUS.

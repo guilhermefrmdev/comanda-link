@@ -4,7 +4,7 @@ from comanda_link.repositories.estoqueRepository import EstoqueRepository
 #CRIA UM REPOSITÓRIO TEMPORÁRIO, SÓ NA MEMÓRIA.
 @pytest.fixture
 def repo():
-    return EstoqueRepository(":memory:")
+    return EstoqueRepository(":memory:") #type: ignore
 
 #TESTA SALVAR E BUSCAR UM INGREDIENTE.
 def test_salvar_e_buscar(repo):

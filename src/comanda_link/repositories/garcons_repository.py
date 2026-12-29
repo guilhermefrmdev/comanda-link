@@ -1,7 +1,9 @@
+
 """Repositório responsável pela persistência dos garçons."""
 
+import sqlite3
+from contextlib import closing
 from pathlib import Path
-import json
 
 from ..domain.funcionario.garcom import Garcom
 
@@ -9,59 +11,63 @@ from ..domain.funcionario.garcom import Garcom
 class GarconsRepository:
     """Gerencia o armazenamento e a recuperação dos garçons."""
 
-    caminho_garcons_json = (
+    caminho_banco_dados = (
         Path(__file__).resolve().parent.parent
         / "database"
-        / "garcons.json"
+        / "garcons.db"
     )
 
-    def salvarGarcons(self, garcons: list[Garcom]) -> None:
-        """Salva os garçons no arquivo garcons.json.
-
-        Args:
-            garcons: Lista de garçons que será armazenada.
-        """
-        self.caminho_garcons_json.parent.mkdir(
+    def __init__(self) -> None:
+        """Inicializa o banco de dados e cria a tabela, se necessário."""
+        self.caminho_banco_dados.parent.mkdir(
             parents=True,
             exist_ok=True
         )
 
-        dados = [
-            {
-                "id": garcom.id,
-                "nome": garcom.nome
-            }
-            for garcom in garcons
-        ]
+        with closing(
+            sqlite3.connect(self.caminho_banco_dados)
+        ) as conexao:
+            with conexao:
+                conexao.execute("""
+                    CREATE TABLE IF NOT EXISTS garcons (
+                        id INTEGER PRIMARY KEY,
+                        nome TEXT NOT NULL
+                    )
+                """)
 
-        with open(
-            self.caminho_garcons_json,
-            "w",
-            encoding="utf-8"
-        ) as arquivo:
-            json.dump(dados, arquivo, indent=2, ensure_ascii=False)
+    def salvarGarcons(self, garcons: list[Garcom]) -> None:
+        """Salva a lista de garçons no banco de dados."""
+
+        with closing(
+            sqlite3.connect(self.caminho_banco_dados)
+        ) as conexao:
+            with conexao:
+                conexao.execute("DELETE FROM garcons")
+
+                conexao.executemany(
+                    """
+                    INSERT INTO garcons (id, nome)
+                    VALUES (?, ?)
+                    """,
+                    [
+                        (garcom.id, garcom.nome)
+                        for garcom in garcons
+                    ]
+                )
 
     def carregarGarcons(self) -> list[Garcom]:
-        """Carrega os garçons armazenados no arquivo JSON.
+        """Carrega os garçons armazenados no banco de dados."""
 
-        Returns:
-            Lista de garçons recuperados do arquivo.
-        """
-        try:
-            with open(
-                self.caminho_garcons_json,
-                "r",
-                encoding="utf-8"
-            ) as arquivo:
-                dados = json.load(arquivo)
+        with closing(
+            sqlite3.connect(self.caminho_banco_dados)
+        ) as conexao:
+            cursor = conexao.execute(
+                "SELECT id, nome FROM garcons ORDER BY id"
+            )
 
-        except (FileNotFoundError, json.JSONDecodeError):
-            return []
+            dados = cursor.fetchall()
 
         return [
-            Garcom(
-                id=d["id"],
-                nome=d["nome"]
-            )
-            for d in dados
+            Garcom(id=id, nome=nome)
+            for id, nome in dados
         ]

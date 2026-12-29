@@ -1,7 +1,9 @@
-from .statusMesaEnum import StatusMesa
+from ...enums.statusMesaEnum import StatusMesa
 
 class Mesa:
-    def __init__(self, numero, status: StatusMesa):
+    """Responsável por cadastrar uma mesa com seu respectivo número e status."""
+
+    def __init__(self, numero: int, status: StatusMesa):
         self.numero = numero
         self.status = status
 

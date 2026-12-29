@@ -1,5 +1,5 @@
 from .pedido import Pedido
-from .statusPedidoEnum import StatusPedido
+from ...enums.statusPedidoEnum import StatusPedido
 
 #PEDIDO FEITO PARA ENTREGA: É UM PEDIDO COMUM COM ENDEREÇO E TAXA DE ENTREGA.
 class PedidoDelivery(Pedido):

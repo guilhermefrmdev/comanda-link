@@ -1,6 +1,6 @@
 import pytest
 from comanda_link.domain.mesa.mesa import Mesa
-from comanda_link.domain.mesa.statusMesaEnum import StatusMesa
+from comanda_link.enums.statusMesaEnum import StatusMesa
 from comanda_link.repositories.mesa_repository import MesaRepository
 
 
